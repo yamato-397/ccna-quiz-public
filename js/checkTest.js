@@ -95,6 +95,7 @@ const CheckTest = (() => {
     'check-test-83': { id: 'check-test-83', title: '確認テスト83回目', historyKey: 'ccna_check_test_83_history', hasDnd: true,  hasSimulation: true },
     'check-test-84': { id: 'check-test-84', title: '確認テスト84回目', historyKey: 'ccna_check_test_84_history', hasDnd: true,  hasSimulation: true },
     'check-test-85': { id: 'check-test-85', title: '確認テスト85回目', historyKey: 'ccna_check_test_85_history', hasDnd: true,  hasSimulation: true },
+    'check-test-86': { id: 'check-test-86', title: '確認テスト86回目', historyKey: 'ccna_check_test_86_history', hasDnd: true,  hasSimulation: true },
   };
 
   // ---- History ----
