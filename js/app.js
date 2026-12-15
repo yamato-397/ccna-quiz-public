@@ -106,6 +106,7 @@ const App = (() => {
   let checkTestData98  = null;
   let checkTestData99  = null;
   let checkTestData100  = null;
+  let checkTestData101  = null;
 
   // ---- Random utilities ----
   function shuffleArr(arr) {
@@ -241,6 +242,7 @@ const App = (() => {
       98:        { cache: () => checkTestData98, set: d => { checkTestData98 = d; }, file: 'check-test-98.json' },
       99:        { cache: () => checkTestData99, set: d => { checkTestData99 = d; }, file: 'check-test-99.json' },
       100:        { cache: () => checkTestData100, set: d => { checkTestData100 = d; }, file: 'check-test-100.json' },
+      101:        { cache: () => checkTestData101, set: d => { checkTestData101 = d; }, file: 'check-test-101.json' },
     };
     const entry = map[n] || map[3];
     if (entry.cache()) return entry.cache();
@@ -515,6 +517,8 @@ const App = (() => {
     if (ct99El) ct99El.textContent = `実施回数: ${CheckTest.getHistory('check-test-99').length}回`;
     const ct100El = document.getElementById('ct100-stat-history');
     if (ct100El) ct100El.textContent = `実施回数: ${CheckTest.getHistory('check-test-100').length}回`;
+    const ct101El = document.getElementById('ct101-stat-history');
+    if (ct101El) ct101El.textContent = `実施回数: ${CheckTest.getHistory('check-test-101').length}回`;
   }
 
   // ---- Logout handler ----
@@ -656,6 +660,7 @@ const App = (() => {
     document.getElementById('card-check-test-98').addEventListener('click', () => goCheckTest(98));
     document.getElementById('card-check-test-99').addEventListener('click', () => goCheckTest(99));
     document.getElementById('card-check-test-100').addEventListener('click', () => goCheckTest(100));
+    document.getElementById('card-check-test-101').addEventListener('click', () => goCheckTest(101));
 
     // Back buttons
     document.getElementById('quiz-parts-back').addEventListener('click', goPortal);
