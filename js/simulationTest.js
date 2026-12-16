@@ -141,6 +141,13 @@ const SimulationTest = (() => {
       }
     }
 
+    // タスク文（task を持つ問題のみ枠内に表示）
+    const taskWrap = $('sim-q-task-wrap');
+    if (taskWrap) {
+      $('sim-q-task').textContent = q.task || '';
+      taskWrap.classList.toggle('hidden', !q.task);
+    }
+
     const list = $('sim-device-list');
     list.innerHTML = '';
 
