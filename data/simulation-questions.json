@@ -172,7 +172,8 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-04.png"
     },
     {
       "id": "sim-05",
@@ -255,7 +256,8 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-06.png"
     },
     {
       "id": "sim-07",
@@ -301,7 +303,8 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-07.png"
     },
     {
       "id": "sim-08",
