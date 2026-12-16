@@ -2696,6 +2696,7 @@
       "id": "sim-01",
       "title": "問題1：IPv4/IPv6アドレス設定",
       "description": "R1とR2のe0/0インターフェースに以下のアドレスを設定してください。\nR1 e0/0: IPv4 10.0.12.5/30（255.255.255.252）、IPv6 2001:db8:12::1/126\nR2 e0/0: IPv4 10.0.12.6/30（255.255.255.252）、IPv6 2001:db8:12::3/126",
+      "task": "タスク1：\nR1に、IPv4ネットワークで使用可能な最初のホストIPアドレスを設定します。\nR2に、IPv4ネットワークで使用可能な最後のホストIPアドレスを設定します。\n\nタスク2：\nR1にIPv6ネットワークで使用可能な最初のホストIPアドレスを設定します。\nR2にIPv6ネットワークで使用可能な最後のホストIPアドレスを設定します。",
       "devices": [
         {
           "name": "R1",
@@ -2725,12 +2726,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-01.png"
     },
     {
       "id": "sim-02",
       "title": "問題2：トランク・LACP・VLAN設定",
       "description": "SW1/SW2のスイッチポートにトランク設定、LACP（channel-group 12 mode active）、allowed VLAN 1,11,12を設定してください。\nSW1のe0/2はallowed VLAN 12のみのトランクポートにしてください。",
+      "task": "タスク1\nIEEE標準フレームタグ付け方式を使用して、ポートE0/0とE0/1上でSW1とSW2間のトランクを設定します。またVLAN 1,11,12のみが通信出来るように設定します。\n\nタスク2\nVLAN 12のみを許可するようにSW1のE0/2を設定します。\n\nタスク3\nSW1とSW2でLACPを設定します。\nE0/0とE0/1を単一の論理リンクに統合し、トランク構成はそのまま維持します。\nリンクに番号12を割り当てます。両方のリンクでネゴシエーションを行う必要があります。\n※実際にケーブルが2本刺さっているポートを確認してください。\nSW-3とSW-4には設定できません。",
       "devices": [
         {
           "name": "SW1",
@@ -2777,12 +2780,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-02.png"
     },
     {
       "id": "sim-03",
       "title": "問題3：OSPF設定（R2／R1）",
       "description": "R2にOSPF(プロセスID 10, router-id 10.2.2.2)を設定し、3つのnetwork文でエリア0を宣言してください。\ne0/0-1のOSPF DR優先度を255に設定してください。\n設定後、R2とR1のOSPFプロセスをリセット(clear ip ospf process → y)してください。",
+      "task": "トポロジー図を参照してください。すべての物理ケーブルは正しく接続されています。\nネットワークのOSPFルーティングを設定してください。\n\nタスク1\nR2上でOSPFを設定します。\nプロセスIDとルーターIDのみを使用してR1とR2がネイバーとなることを確認します。\n- プロセスIDとして10を使用\n- ルーターIDとしてLo0のIPを使用\n- R1がR2およびR3とのネイバー隣接関係を確立するように設定します。\n  使用されているプレフィックスと完全に一致するように接続されたネットワークをアドバタイズします。\n\nタスク2\n- R2が常にエリア0のDRになるように設定します。",
       "devices": [
         {
           "name": "R2",
@@ -2812,12 +2817,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-03.png"
     },
     {
       "id": "sim-04",
       "title": "問題4：Data VLAN/Voice VLAN/LLDP設定",
       "description": "SW1とSW2にデータVLAN(77: User_VLAN)とVoiceVLAN(177: Voice_VLAN)を作成してください。\ne0/1〜e0/3をアクセスポートとして設定し、VLAN 77をデータVLAN、VLAN 177をVoice VLANに割り当ててください。\nLLDPを有効化し、e0/0でlldp transmit / lldp receiveを設定してください。",
+      "task": "すべての物理ケーブルが配置され、検証されています。\nポートE0/1、E0/2、およびE0/3のスイッチの接続が設定され、音声およびデータ機能が使用可能である必要があります。\n\n1. 両方のVLANでSw1とSw2を設定し、トポロジで指定されたVLAN名に従って名前を付けます。\n2. 両方のスイッチのE0/1、E0/2、およびE0/3ポートを両方のVLANに設定し、Cisco IP電話とPCがトラフィックを通過できることを確認します。\n3. E0/0上のベンダー中立プロトコルによるネイバー探索を許可するようにSw1とSw2を設定します。",
       "devices": [
         {
           "name": "SW1",
@@ -2869,12 +2876,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-04.png"
     },
     {
       "id": "sim-05",
       "title": "問題5：VLAN 35/39・アクセスポート・LLDP設定",
       "description": "SW-1にVLAN 35(SALES)を作成し、e0/2をアクセスポートとして割り当ててください。\nLLDPをグローバルで有効化しつつ、e0/2ではlldp receive/transmitを無効にしてください。\nSW-2にVLAN 39(MARKETING)を作成し、e0/2をアクセスポートに割り当て、LLDPを有効化してください。",
+      "task": "R1には必要なコマンドがすべて事前に設定されています。すべての物理ケーブルが接続され、検証済みです。PC1とPC2はスイッチに接続を確立する必要があり、各ポートは1つのVLANのみを許可する必要があります。\n\n1. SW-1をVLAN 35に設定し、SALESというラベルを付けます\n2. SW-2をVLAN 39に設定し、MARKETINGというラベルを付けます\n3. PC1に接続するスイッチポートを設定します\n4. PC2に接続するスイッチポートを設定します\n5. 業界標準プロトコルを使用して、SW-1とSW-2をユニバーサルネイバーディスカバリに設定し、PC1に接続するインターフェースで無効にします。",
       "devices": [
         {
           "name": "SW-1",
@@ -2912,12 +2921,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-05.png"
     },
     {
       "id": "sim-06",
       "title": "問題6：NAT・NTP・DHCPリレー・SSH設定",
       "description": "R2にNAT設定（e0/1: inside, e0/0: outside, ACL 10でPAT）を行ってください。\nSW1にNTPサーバ(10.2.2.2)、VLAN 101でDHCPリレー(10.0.12.2)、ドメイン名(2048.ccna.com)、RSA 2048bit、SSHv2、adminユーザ、vtyラインをSSHのみに設定してください。",
+      "task": "デバイス間の接続は確立されており、実装を完了するにはIPサービスを設定する必要があります。ルータR2にはNATとDHCPの部分的な設定が施されています。\n\nタスク1\nルータR2は、IP 10.0.12.1のポートアドレス変換（PAT）用に部分的に設定されています。\n+ 10.0.12.1がe0/0のIPアドレスをパブリックルーティング可能IPとして使用するようにPATを設定します。\n+ SW1から209.165.200.224へのpingを使用して、R2で変換が成功したことを確認する必要があります。\n\nタスク2\nR2に設定されているNTPサーバを使用して、SW1にNTPクライアントを設定します。\n- ntp broadcast client コマンドまたは ntp broadcast コマンドは使用しないでください。\n- NTPサーバアドレスは、R2ループバックアドレスである必要があります。\n\nタスク3\n- SW1にDHCPリレーエージェントを設定する。\n\nタスク4\nSW1の全てのVTYにSSHサーバを設定します。\n- 2048ビットRSAキーとSSHバージョン2を使用します\n- ドメインに2048.ccna.comと名付けます",
       "devices": [
         {
           "name": "R2",
@@ -2958,12 +2969,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-06.png"
     },
     {
       "id": "sim-07",
       "title": "問題7：CDP制御・VLAN 20/30・アクセスポート設定",
       "description": "SW-1でCDPをグローバル有効化し、e0/0のみCDP有効・e0/1〜e0/2はCDP無効にしてください。\nSW-2にVLAN 30(SALES)とVLAN 20を作成し、e0/2をVLAN 20・e0/3をVLAN 30のアクセスポートに設定してください。",
+      "task": "R1には必要なコマンドがすべて事前に設定されています。すべての物理ケーブルが接続され、検証済みです。\nPC1、PC3、およびサーバーからスイッチへの接続を確立し、各ポートで1つのVLANのみを許可する必要があります。\n\n1. PC3のスイッチポートに接続するVLANを「SALES」という名前で設定します\n2. Server1に接続するスイッチポートを設定します\n3. PC3に接続するスイッチポートを設定します\n4. R1がCisco独自の近隣探索プロトコルを使用してSW-1を検出し、ネットワーク上の他のすべてのデバイスがSW-1を検出できないことを確認します。",
       "devices": [
         {
           "name": "SW-1",
@@ -3003,12 +3016,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-07.png"
     },
     {
       "id": "sim-08",
       "title": "問題8：Voice VLAN・VLAN 10 Engineering・LLDP/CDP設定",
       "description": "SW-1のe0/1をVLAN 10(data)/VLAN 11(voice)のアクセスポートに設定し、VLAN 10をEngineering命名してください。\nSW-2のe0/1をVLAN 30のアクセスポートに設定してください。\nSW-1/SW-2でLLDPを有効化し、e0/0でlldp transmit/receiveを設定してください。\nSW-1のe0/2でCDPを無効化してください。",
+      "task": "R1には必要なコマンドがすべて事前に設定されています。すべての物理ケーブルは設置され、検証済みです。エンドデバイスへの接続を設定する必要があります。\n\nタスク1. SW-1のスイッチポートE0/1をCisco IP電話とPCのトラフィックを伝送するように設定します。\nタスク2. SW-2のE0/1をPC2のトラフィックを伝送するように設定します。\nタスク3. SW-1でVLAN 10を「Engineering」という名前で設定します。\nタスク4. SW-1とSW-2間のリンクを、ベンダーニュートラルなネイバーディスカバリプロトコルを使用するように設定します。\nタスク5. SW-1からR1へのリンクを、Ciscoネイバーディスカバリプロトコルが通過しないように設定します。",
       "devices": [
         {
           "name": "SW-1",
@@ -3051,12 +3066,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-08.jpg"
     },
     {
       "id": "sim-09",
       "title": "問題9：OSPFをインターフェース配下で設定（R1）",
       "description": "R1にOSPF(プロセスID 30, router-id 10.0.12.1)を設定してください。\nnetwork文は使用せず、e0/0とe0/1のインターフェース配下でOSPFをエリア0で有効化し、DR優先度を255に設定してください。\n設定後、OSPFプロセスをリセット(clear ip ospf process → y)してください。",
+      "task": "※設定できるのはR1のみ\n\nタスク1\nプロセスIDとルータIDのみを使用してR1上のOSPFを設定します。\n・プロセスIDとして30を使用\n・ルーターIDとしてE0/0のIPを使用\n\nタスク2\nR1がR2およびR3とネイバー関係を確立するように設定します。OSPFプロセスのネットワークステートメントは使用しないでください。\nR1が常にエリア0のDRになるように設定してください。",
       "devices": [
         {
           "name": "R1",
@@ -3075,12 +3092,14 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-09.jpg"
     },
     {
       "id": "sim-10",
       "title": "問題10：トランク・native VLAN 35・LACP active/passive設定",
       "description": "SW-1/SW-2のe0/0-1を802.1qトランクに設定してください。\nSW-1/SW-2のe0/2とSW-3のe0/0-1をトランクにしてnative VLAN 35を設定してください。\nSW-1はe0/0-1でchannel-group 12 mode active、SW-2はmode passiveに設定してください。",
+      "task": "3台のスイッチすべてにVLAN35と45が設定されています。すべての物理接続がインストールおよび検証済みです。すべてのスイッチ間リンクが動作している必要があります。\n\nタスク1. SW-1とSW-2のスイッチポートe0/0とe0/1を802.1qトランキング用に設定し、すべてのVLANを許可する\nタスク2. SW-1 e0/2、SW-2 e0/2、SW-3 e0/0およびe0/1のスイッチ間リンクをネイティブVLAN35を使用するように設定します。\nタスク3. SW-1とSW-2のスイッチポートe0/0とe0/1をリンクアグリゲーション用に設定する。SW-1はLACPを直ちにネゴシエートし、SW-2はLACP要求にのみ応答する必要がある。",
       "devices": [
         {
           "name": "SW-1",
@@ -3134,7 +3153,8 @@
             "copy run start"
           ]
         }
-      ]
+      ],
+      "imagePath": "images/sim-topology-10.jpg"
     }
   ]
 }
